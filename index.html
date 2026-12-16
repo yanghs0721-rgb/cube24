@@ -1,0 +1,186 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body><title>쌓기나무 24개 직육면체</title>
+<meta name="claude:search" content="정육면체(쌓기나무) 24개를 모두 써서 만들 수 있는 직육면체 6가지를 3D 애니메이션으로 보여주는 초등 수학 학습 페이지. 버튼을 누르면 블록 24개가 날아가 새 모양으로 쌓이고, 가로×세로×높이 곱셈과 층 세기로 설명한다. 돌려도 같은 모양인 이유도 보여준다. 수학 숙제 도우미, 블록 쌓기, 약수 찾기.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff7e8;--sky:#d9f1ff;--ink:#2b2340;--mute:#6b6480;--card:#fff;--pink:#ff6b9a;--blue:#3d8bff;--yel:#ffc93c;--grn:#2ec27e;--pur:#8a5cff}
+:root[data-theme=dark]{--bg:#1b1830;--sky:#24204a;--ink:#f3efff;--mute:#b7b0d0;--card:#2a2550}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1b1830;--sky:#24204a;--ink:#f3efff;--mute:#b7b0d0;--card:#2a2550}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1100px;margin:0 auto}
+h1,h2,.j{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin:0 0 8px}
+h2{font-size:clamp(22px,3.2vw,30px);margin:0 0 14px}
+.q{font-size:18px;color:var(--mute);margin:0}
+.q b{color:var(--pink)}
+.top{background:var(--sky);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+.stage{position:relative;width:100%;aspect-ratio:16/10;max-height:62vh;min-height:300px;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#ffffff 0,#cfeaff 70%);box-shadow:0 10px 0 #0001;touch-action:pan-y;margin-top:18px}
+:root[data-theme=dark] .stage{background:radial-gradient(ellipse at 50% 30%,#3a3470 0,#1f1b40 70%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stage{background:radial-gradient(ellipse at 50% 30%,#3a3470 0,#1f1b40 70%)}}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.eq{position:absolute;left:0;right:0;top:14px;text-align:center;font-family:Jua,sans-serif;font-size:clamp(26px,5vw,44px);color:#2b2340;pointer-events:none;text-shadow:0 2px 0 #fff}
+.eq span{display:inline-block;padding:0 6px}
+.lay{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:clamp(15px,2.2vw,19px);color:#2b2340;pointer-events:none;padding:0 12px}
+:root[data-theme=dark] .eq,:root[data-theme=dark] .lay{color:#fff;text-shadow:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .eq,:root:not([data-theme=light]) .lay{color:#fff;text-shadow:none}}
+.lay b{background:var(--yel);color:#2b2340;border-radius:8px;padding:0 6px}
+.fb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-size:18px}
+.btns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:16px}
+.btns button{font-family:Jua,sans-serif;font-size:clamp(16px,2.2vw,21px);min-height:58px;border:0;border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 5px 0 #0002;cursor:pointer;position:relative;transition:transform .15s}
+.btns button:hover{transform:translateY(-2px)}
+.btns button:focus-visible,.tools button:focus-visible{outline:3px solid var(--pur);outline-offset:3px}
+.btns button.on{color:#fff;transform:translateY(3px);box-shadow:0 2px 0 #0002}
+.btns button small{display:block;font-family:"Gowun Dodum",sans-serif;font-size:12px;opacity:.8}
+.btns button.seen::after{content:"✓";position:absolute;top:4px;right:8px;font-size:14px;color:var(--grn)}
+.btns button.on.seen::after{color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.tools button{font-family:Jua,sans-serif;font-size:17px;min-height:48px;padding:0 18px;border-radius:99px;border:2px solid var(--pur);background:transparent;color:var(--pur);cursor:pointer}
+.tools button.main{background:var(--pur);color:#fff}
+.cnt{margin-left:auto;font-family:Jua,sans-serif;font-size:19px}
+.cnt b{color:var(--pink);font-size:24px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.st{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 5px 0 #0001}
+.st .n{font-family:Jua,sans-serif;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:22px;margin-bottom:8px}
+.st h3{font-family:Jua,sans-serif;font-weight:400;font-size:21px;margin:0 0 6px}
+.st p{margin:0;color:var(--mute)}
+.tbl{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:8em 1fr 3.5em;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:10px 14px}
+.row .j{font-size:20px}
+.dots{display:flex;flex-wrap:wrap;gap:3px}
+.dots i{width:12px;height:12px;border-radius:3px;display:block}
+.row .ok{font-family:Jua,sans-serif;color:var(--grn);text-align:right}
+.tip{background:var(--yel);color:#2b2340;border-radius:20px;padding:18px 22px;font-size:18px;margin-top:18px}
+@media(max-width:760px){.btns{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:1fr}.row{grid-template-columns:6.5em 1fr}.row .ok{display:none}}
+</style>
+
+<section class="band top"><div class="in">
+<h1>쌓기나무 24개로 직육면체 만들기</h1>
+<p class="q">쌓기나무 <b>24개를 모두</b> 써서 만들 수 있는 직육면체는 몇 가지일까요? 버튼을 눌러 블록이 날아가 쌓이는 모습을 보세요!</p>
+<div class="stage" id="stage">
+ <canvas id="cv" aria-label="쌓기나무 24개가 직육면체 모양으로 쌓이는 3D 장면"></canvas>
+ <div class="eq" id="eq"></div>
+ <div class="lay" id="lay"></div>
+ <div class="fb" id="fb" hidden>3D 그림을 불러오지 못했어요.<br>아래 표에서 여섯 가지 모양을 확인해 보세요.</div>
+</div>
+<div class="btns" id="btns"></div>
+<div class="tools">
+ <button class="main" id="spin" type="button">돌려 보기</button>
+ <button id="auto" type="button">처음부터 차례로 보기</button>
+ <span class="cnt">찾은 모양 <b id="cnt">0</b> / 6</span>
+</div>
+<p class="q" style="font-size:15px;margin-top:10px">블록 그림을 손가락이나 마우스로 끌면 이리저리 돌려 볼 수 있어요.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>이렇게 생각하면 쉬워요</h2>
+<div class="steps">
+ <div class="st"><div class="n" style="background:var(--pink)">1</div><h3>바닥부터 깔아요</h3><p>바닥에 가로로 몇 개, 세로로 몇 줄 놓을지 정해요. 예를 들어 가로 4개 × 세로 3줄이면 한 층에 12개예요.</p></div>
+ <div class="st"><div class="n" style="background:var(--blue)">2</div><h3>층을 쌓아요</h3><p>한 층이 12개면 2층을 쌓아야 24개가 돼요. 그래서 4 × 3 × 2 = 24예요. 세 수를 곱해서 24가 되면 성공!</p></div>
+ <div class="st"><div class="n" style="background:var(--grn)">3</div><h3>돌리면 같은 모양</h3><p>2×3×4를 눕히면 4×3×2처럼 보이지만 같은 상자예요. 그래서 순서만 바뀐 건 한 번만 세요.</p></div>
+</div>
+
+<h2 style="margin-top:34px">곱해서 24가 되는 세 수, 모두 찾기</h2>
+<div class="tbl" id="tbl"></div>
+<div class="tip j">정답: 모두 <b style="color:var(--pink);font-size:26px">6가지</b>예요! 작은 수부터 차례로 찾으면 빠뜨리지 않아요. 맨 앞 수를 1로 두고 다 찾은 다음, 2로 바꿔서 또 찾아보세요.</div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+// [가로, 세로, 높이] - 보기 좋은 방향으로 배치, 표시는 작은 수부터
+const shapes=[[24,1,1],[12,2,1],[8,3,1],[6,4,1],[6,2,2],[4,3,2]];
+const cols=['#ff6b9a','#3d8bff','#ffc93c','#2ec27e','#8a5cff','#ff8a3d'];
+const name=s=>[...s].sort((a,b)=>a-b).join(' × ');
+const seen=new Set();
+const btns=document.getElementById('btns');
+btns.innerHTML=shapes.map((s,i)=>`<button type="button" data-i="${i}">${name(s)}<small>${i+1}번째 모양</small></button>`).join('');
+document.getElementById('tbl').innerHTML=shapes.map((s,i)=>{const t=[...s].sort((a,b)=>a-b);return `<div class="row"><span class="j">${t.join(' × ')} = 24</span><span class="dots">${Array.from({length:24},(_,k)=>`<i style="background:${cols[Math.floor(k/(t[0]*t[1]))%cols.length]}"></i>`).join('')}</span><span class="ok">${i+1}번</span></div>`}).join('');
+
+const eq=document.getElementById('eq'),lay=document.getElementById('lay'),cnt=document.getElementById('cnt');
+let cur=0,setShape=()=>{};
+
+function label(i){
+ const [a,b,c]=shapes[i];
+ eq.innerHTML=`<span>${a}</span>×<span>${b}</span>×<span>${c}</span> = <span style="color:var(--pink)">24</span>`;
+ lay.innerHTML=c===1?`바닥에 가로 <b>${a}</b>개 × 세로 <b>${b}</b>줄 = <b>${a*b}</b>개, <b>1</b>층이면 끝!`:`한 층에 <b>${a}</b> × <b>${b}</b> = <b>${a*b}</b>개, <b>${c}</b>층 쌓으면 <b>24</b>개`;
+ seen.add(i);cnt.textContent=seen.size;
+ [...btns.children].forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('seen',seen.has(k));b.style.background=k===i?cols[k]:''});
+}
+function pick(i){cur=i;label(i);setShape(i)}
+btns.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
+
+let timer=null;
+document.getElementById('auto').addEventListener('click',()=>{clearInterval(timer);let i=0;pick(0);timer=setInterval(()=>{i++;if(i>=shapes.length){clearInterval(timer);return}pick(i)},3200)});
+
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+ if(!window.THREE)throw 0;
+ const T=THREE,stage=document.getElementById('stage'),cv=document.getElementById('cv');
+ const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+ const S=new T.Scene(),C=new T.PerspectiveCamera(35,1.6,.1,300);
+ S.add(new T.HemisphereLight(0xffffff,0xb8a6ff,.75));
+ const sun=new T.DirectionalLight(0xffffff,.85);sun.position.set(12,26,16);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+ Object.assign(sun.shadow.camera,{left:-20,right:20,top:20,bottom:-20,far:80});S.add(sun);
+ const ground=new T.Mesh(new T.CircleGeometry(30,64),new T.ShadowMaterial({opacity:.18}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;S.add(ground);
+ const G=new T.Group();S.add(G);
+ // 둥근 모서리 느낌의 블록
+ const geo=new T.BoxGeometry(.92,.92,.92);
+ const edge=new T.EdgesGeometry(geo);
+ const mats=cols.map(c=>new T.MeshStandardMaterial({color:c,roughness:.45,metalness:.05}));
+ const cubes=[];
+ for(let k=0;k<24;k++){
+  const m=new T.Mesh(geo,mats[0]);m.castShadow=true;m.receiveShadow=true;
+  m.add(new T.LineSegments(edge,new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.55})));
+  m.position.set((Math.random()-.5)*30,12+Math.random()*10,(Math.random()-.5)*20);
+  m.userData={to:new T.Vector3(),delay:0,start:0,from:new T.Vector3()};
+  G.add(m);cubes.push(m);
+ }
+ let camDist=20,camTarget=20,spin=0,spinTo=0,t0=performance.now();
+ setShape=i=>{
+  const [a,b,c]=shapes[i],now=performance.now();
+  cubes.forEach((m,k)=>{
+   const x=k%a,z=Math.floor(k/a)%b,y=Math.floor(k/(a*b));
+   m.userData.from.copy(m.position);
+   m.userData.to.set(x-(a-1)/2,y+.5,z-(b-1)/2);
+   m.userData.start=now+k*45;
+   m.material=mats[y%mats.length];
+  });
+  camTarget=Math.max(11,Math.max(a,b*1.4,c*2)*1.25+5);
+ };
+ document.getElementById('spin').addEventListener('click',()=>{spinTo+=Math.PI/2});
+ // 끌어서 돌리기
+ let drag=false,px=0,py=0,yaw=.6,pitch=.55,auto=true;
+ cv.addEventListener('pointerdown',e=>{drag=true;auto=false;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+ cv.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-px)*.008;pitch=Math.max(.1,Math.min(1.35,pitch+(e.clientY-py)*.006));px=e.clientX;py=e.clientY});
+ const up=()=>{drag=false;cv.style.cursor='grab'};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+ const ro=new ResizeObserver(size);ro.observe(stage);size();
+ const ease=x=>1-Math.pow(1-x,3);
+ function frame(now){
+  const dur=still?1:700;
+  for(const m of cubes){
+   const u=m.userData,p=Math.max(0,Math.min(1,(now-u.start)/dur)),e=ease(p);
+   m.position.lerpVectors(u.from,u.to,e);
+   m.position.y+=Math.sin(p*Math.PI)*2.2;
+   m.rotation.y=(1-e)*Math.PI;
+  }
+  spin+=(spinTo-spin)*.08;G.rotation.y=spin;
+  if(auto&&!still)yaw+=.0025;
+  const aspectBoost=C.aspect<1.1?1.6:1;
+  camDist+=(camTarget*aspectBoost-camDist)*.06;
+  C.position.set(Math.sin(yaw)*Math.cos(pitch)*camDist,Math.sin(pitch)*camDist+1,Math.cos(yaw)*Math.cos(pitch)*camDist);
+  C.lookAt(0,1.2,0);
+  R.render(S,C);
+  requestAnimationFrame(frame);
+ }
+ requestAnimationFrame(frame);
+}catch(e){document.getElementById('fb').hidden=false;document.getElementById('cv').hidden=true}
+pick(5);
+}
+</script>
+</body></html>
